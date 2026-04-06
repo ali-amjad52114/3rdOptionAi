@@ -21,8 +21,8 @@ const InputScreen: React.FC<InputScreenProps> = ({ onSubmit, isLoading }) => {
     <div className="flex-1 flex flex-col items-center justify-center p-4 md:p-10 w-full max-w-5xl mx-auto h-full overflow-y-auto">
       {/* Hero Section */}
       <div className="w-full max-w-3xl mb-8 md:mb-12 text-center md:text-left space-y-3 animate-fade-in">
-        <h1 className="text-4xl md:text-6xl font-black tracking-tighter text-main leading-tight">
-          Escape the <br className="md:hidden" /><span className="text-primary">Binary Trap.</span>
+        <h1 className="text-5xl md:text-7xl font-black tracking-tight text-main leading-tight drop-shadow-sm transition-all">
+          Escape the <br className="md:hidden" /><span className="bg-clip-text text-transparent bg-gradient-to-r from-primary via-blue-500 to-purple-500 animate-gradient-x">Binary Trap.</span>
         </h1>
         <p className="text-muted text-lg md:text-xl font-normal max-w-xl mx-auto md:mx-0">
           Don't settle for A or B. Describe your dilemma below and let AI find option C.
@@ -32,7 +32,7 @@ const InputScreen: React.FC<InputScreenProps> = ({ onSubmit, isLoading }) => {
       {/* Main Input Area */}
       <div className="w-full max-w-3xl flex flex-col gap-6 animate-slide-up">
         {/* Text Area Container */}
-        <div className="relative group rounded-xl bg-surface border border-border-base focus-within:ring-2 focus-within:ring-primary focus-within:border-primary transition-all shadow-lg">
+        <div className="relative group rounded-2xl bg-surface/60 backdrop-blur-2xl border border-white/20 dark:border-white/5 focus-within:ring-2 focus-within:ring-primary/50 focus-within:border-primary transition-all shadow-[0_8px_30px_rgb(0,0,0,0.04)] dark:shadow-[0_8px_30px_rgb(0,0,0,0.2)]">
           <textarea
             className="w-full h-48 md:h-64 bg-transparent border-none text-main text-lg p-6 resize-none focus:ring-0 placeholder:text-muted/60"
             placeholder="Describe your situation here...&#10;&#10;Example: I want to quit my job to travel, but I'm afraid of running out of money and leaving a gap on my resume. Everyone says I have to choose one or the other."
@@ -50,7 +50,7 @@ const InputScreen: React.FC<InputScreenProps> = ({ onSubmit, isLoading }) => {
 
         {/* Constraints Accordion */}
         <div className="w-full">
-          <details className="group border border-border-base bg-surface rounded-xl overflow-hidden transition-all duration-300 open:pb-4 shadow-sm">
+          <details className="group border border-white/20 dark:border-white/5 bg-surface/60 backdrop-blur-2xl rounded-2xl overflow-hidden transition-all duration-300 open:pb-4 shadow-[0_8px_30px_rgb(0,0,0,0.04)] dark:shadow-[0_8px_30px_rgb(0,0,0,0.2)]">
             <summary className="flex cursor-pointer items-center justify-between p-4 select-none hover:bg-surface-highlight transition-colors">
               <div className="flex items-center gap-3">
                 <span className="material-symbols-outlined text-primary">tune</span>
@@ -111,7 +111,7 @@ const InputScreen: React.FC<InputScreenProps> = ({ onSubmit, isLoading }) => {
         <button 
           onClick={handleSubmit}
           disabled={isLoading || !description.trim()}
-          className="group w-full md:w-auto md:self-end mt-4 bg-primary hover:bg-blue-600 disabled:bg-blue-400/30 disabled:cursor-not-allowed text-white font-bold py-4 px-8 rounded-xl flex items-center justify-center gap-3 transition-all hover:shadow-[0_0_20px_rgba(43,140,238,0.3)] transform active:scale-[0.98]"
+          className="group w-full md:w-auto md:self-end mt-6 bg-gradient-to-r from-primary to-blue-600 hover:from-blue-500 hover:to-indigo-500 disabled:from-blue-500/20 disabled:to-blue-500/20 disabled:text-white/40 disabled:cursor-not-allowed text-white font-bold py-4 px-10 rounded-2xl flex items-center justify-center gap-3 transition-all duration-300 shadow-[0_0_20px_rgba(43,140,238,0.4)] disabled:shadow-none hover:shadow-[0_0_30px_rgba(43,140,238,0.6)] hover:-translate-y-1 transform active:scale-95"
         >
           {isLoading ? (
              <span className="material-symbols-outlined animate-spin">refresh</span>

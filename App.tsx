@@ -142,7 +142,14 @@ const App: React.FC = () => {
     : false;
 
   return (
-    <div className="flex h-screen w-full overflow-hidden bg-app text-main font-display transition-colors duration-300">
+    <div className="flex h-screen w-full overflow-hidden bg-app text-main font-display transition-colors duration-300 relative">
+      {/* Premium Ambient Background */}
+      <div className="absolute inset-0 overflow-hidden pointer-events-none z-0">
+        <div className="absolute -top-[20%] -left-[10%] w-[50%] h-[50%] rounded-full bg-primary/20 blur-[120px] mix-blend-multiply dark:mix-blend-screen opacity-50 dark:opacity-20 animate-pulse transition-opacity duration-1000"></div>
+        <div className="absolute top-[20%] -right-[10%] w-[40%] h-[60%] rounded-full bg-purple-500/20 blur-[140px] mix-blend-multiply dark:mix-blend-screen opacity-50 dark:opacity-20 animate-pulse transition-opacity duration-1000 delay-1000"></div>
+        <div className="absolute -bottom-[20%] left-[20%] w-[60%] h-[50%] rounded-full bg-blue-400/20 blur-[120px] mix-blend-multiply dark:mix-blend-screen opacity-50 dark:opacity-20 animate-pulse transition-opacity duration-1000 delay-700"></div>
+      </div>
+
       {/* Sidebar - Always visible on desktop */}
       <Sidebar 
         user={user}
@@ -156,7 +163,7 @@ const App: React.FC = () => {
       />
 
       {/* Main Content Area */}
-      <main className="flex-1 flex flex-col h-full relative overflow-hidden">
+      <main className="flex-1 flex flex-col h-full relative z-10 overflow-hidden">
         
         {/* Mobile Header */}
         <header className="md:hidden flex items-center justify-between p-4 border-b border-border-base bg-app sticky top-0 z-20">
@@ -186,12 +193,12 @@ const App: React.FC = () => {
 
         {/* Desktop Top Navigation (Visible on all screens except input when empty) */}
         {(screen !== 'input' || isGenerating) && (
-          <header className="hidden md:flex sticky top-0 z-10 items-center justify-between border-b border-border-base bg-app/90 backdrop-blur-md px-10 py-4 flex-shrink-0">
+          <header className="hidden md:flex sticky top-0 z-10 items-center justify-between border-b border-border-base bg-surface/40 backdrop-blur-3xl px-10 py-4 flex-shrink-0 shadow-sm">
              <div className="flex items-center gap-4 cursor-pointer" onClick={() => setScreen('results')}>
-               <div className="flex items-center justify-center size-10 rounded-lg bg-primary/10 text-primary">
+               <div className="flex items-center justify-center size-10 rounded-xl bg-gradient-to-br from-primary to-blue-600 text-white shadow-lg shadow-primary/20">
                  <span className="material-symbols-outlined text-2xl">alt_route</span>
                </div>
-               <h2 className="text-xl font-bold leading-tight tracking-tight text-main">
+               <h2 className="text-xl font-bold leading-tight tracking-tight text-main bg-clip-text text-transparent bg-gradient-to-r from-main to-muted">
                  {screen === 'profile' ? 'Profile Settings' : screen === 'saved' ? 'Saved Items' : screen === 'analytics' ? 'Analytics Dashboard' : 'Third Options AI'}
                </h2>
              </div>

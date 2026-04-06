@@ -31,7 +31,7 @@ const ResultsScreen: React.FC<ResultsScreenProps> = ({ options, onSelectOption, 
               <span>Lateral Thinking Analysis</span>
             </div>
             <h1 className="text-4xl md:text-5xl font-black leading-tight tracking-tight mb-4 text-main">
-              Instead of <span className="text-muted/60 decoration-slice">A</span> vs. <span className="text-muted/60">B</span>...
+              Instead of <span className="text-muted/40 decoration-slice">A</span> vs. <span className="text-muted/40">B</span>...
             </h1>
             <p className="text-muted text-lg font-normal leading-relaxed">
               We've analyzed your dilemma using lateral thinking principles. Here are alternative paths that break the binary choice, complete with risk assessments and actionable first steps.
@@ -57,12 +57,12 @@ const ResultsScreen: React.FC<ResultsScreenProps> = ({ options, onSelectOption, 
           <div 
             key={option.id}
             onClick={() => handleOptionClick(option)}
-            className="group relative flex flex-col bg-surface rounded-2xl border border-border-base overflow-hidden hover:border-primary/50 transition-all duration-300 hover:shadow-[0_0_20px_rgba(43,141,238,0.15)] cursor-pointer animate-slide-up"
+            className="group relative flex flex-col bg-surface/60 backdrop-blur-xl rounded-3xl border border-white/20 dark:border-white/5 overflow-hidden hover:border-primary/50 transition-all duration-500 shadow-[0_8px_30px_rgb(0,0,0,0.04)] dark:shadow-[0_8px_30px_rgb(0,0,0,0.2)] hover:shadow-[0_20px_40px_rgba(43,141,238,0.15)] hover:-translate-y-2 cursor-pointer animate-slide-up"
             style={{ animationDelay: `${index * 100}ms` }}
           >
             {/* Highlight for first option as recommended */}
             {index === 0 && (
-               <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-primary to-blue-400 opacity-80"></div>
+               <div className="absolute top-0 left-0 w-full h-1.5 bg-gradient-to-r from-primary via-purple-500 to-blue-400 opacity-90 group-hover:h-2 transition-all duration-300"></div>
             )}
             
             <div className="p-6 flex flex-col h-full">
