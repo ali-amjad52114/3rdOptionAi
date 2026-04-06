@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Third Option AI</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&family=Noto+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    
+    <!-- Material Symbols -->
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "rgb(var(--color-primary) / <alpha-value>)",
+                        "app": "rgb(var(--color-app) / <alpha-value>)",
+                        "surface": "rgb(var(--color-surface) / <alpha-value>)",
+                        "surface-highlight": "rgb(var(--color-surface-highlight) / <alpha-value>)",
+                        "border-base": "rgb(var(--color-border) / <alpha-value>)",
+                        "main": "rgb(var(--color-text-main) / <alpha-value>)",
+                        "muted": "rgb(var(--color-text-muted) / <alpha-value>)",
+                    },
+                    fontFamily: {
+                        "display": ["Space Grotesk", "sans-serif"],
+                        "body": ["Noto Sans", "sans-serif"],
+                    },
+                    animation: {
+                        'fade-in': 'fadeIn 0.5s ease-out forwards',
+                        'slide-up': 'slideUp 0.5s ease-out forwards',
+                    },
+                    keyframes: {
+                        fadeIn: {
+                            '0%': { opacity: '0' },
+                            '100%': { opacity: '1' },
+                        },
+                        slideUp: {
+                            '0%': { transform: 'translateY(20px)', opacity: '0' },
+                            '100%': { transform: 'translateY(0)', opacity: '1' },
+                        }
+                    }
+                },
+            },
+        }
+    </script>
+    <style>
+        :root {
+            /* Light Theme Defaults */
+            --color-primary: 43 140 238;   /* #2b8cee */
+            --color-app: 241 245 249;      /* Slate 100 */
+            --color-surface: 255 255 255;  /* White */
+            --color-surface-highlight: 248 250 252; /* Slate 50 */
+            --color-border: 226 232 240;   /* Slate 200 */
+            --color-text-main: 15 23 42;   /* Slate 900 */
+            --color-text-muted: 100 116 139; /* Slate 500 */
+        }
+
+        .dark {
+            /* Dark Theme Defaults */
+            --color-primary: 43 140 238;   /* #2b8cee */
+            --color-app: 16 25 34;         /* #101922 */
+            --color-surface: 28 38 50;     /* #1c2632 */
+            --color-surface-highlight: 37 43 54; /* #252B36 */
+            --color-border: 40 48 57;      /* #283039 */
+            --color-text-main: 255 255 255;
+            --color-text-muted: 157 171 185; /* #9dabb9 */
+        }
+
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: rgb(var(--color-border)); border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: rgb(var(--color-text-muted)); }
+        textarea::-webkit-scrollbar { display: none; }
+        textarea { -ms-overflow-style: none; scrollbar-width: none; }
+        
+        body {
+            background-color: rgb(var(--color-app));
+            color: rgb(var(--color-text-main));
+        }
+    </style>
+<script type="importmap">
+{
+  "imports": {
+    "react-dom/": "https://esm.sh/react-dom@^19.2.3/",
+    "react/": "https://esm.sh/react@^19.2.3/",
+    "react": "https://esm.sh/react@^19.2.3",
+    "@google/genai": "https://esm.sh/@google/genai@^1.33.0"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+<body class="font-display overflow-hidden transition-colors duration-300">
+    <div id="root"></div>
+<script type="module" src="/index.tsx"></script>
+</body>
+</html>

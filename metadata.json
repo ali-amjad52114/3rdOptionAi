@@ -1,0 +1,5 @@
+{
+  "name": "Third Option AI",
+  "description": "An AI-powered decision support tool that helps users escape binary dilemmas by generating lateral thinking alternatives using Gemini.",
+  "requestFramePermissions": []
+}
